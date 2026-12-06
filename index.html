@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7f7">
+<meta name="description" content="ミント鯖の運営メンバー向け対応ガイド。規約違反、警告、運営全体の賛同と@jakaの最終判断によるBAN、緊急時対応、異議申し立ての手順を掲載。">
+<title>運営対応ガイド | ミント鯖</title>
+<style>
+:root{
+  --bg:#f4f6f6;--surface:#fff;--surface-2:#f8fafa;--text:#1d2928;--muted:#687774;
+  --line:#e2e9e7;--accent:#277b68;--accent-soft:#e8f3ef;--accent-dark:#195b4c;
+  --warn:#94631d;--warn-soft:#fff5e4;--danger:#a33d43;--danger-soft:#fff0f0;
+  --shadow:0 12px 34px rgba(25,45,40,.06);--radius:18px;--sidebar:258px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP",Meiryo,sans-serif;line-height:1.75}
+a{color:var(--accent-dark);text-decoration:none}a:hover{text-decoration:underline}
+button,input{font:inherit}.layout{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);padding:28px 18px;background:#fff;border-right:1px solid var(--line);overflow:auto;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;padding:2px 9px 24px;border-bottom:1px solid var(--line)}
+.brand-mark{width:40px;height:40px;border-radius:13px;background:#e6f1ed;color:var(--accent-dark);display:grid;place-items:center;font-weight:850;font-size:19px}
+.brand-name{font-weight:800;letter-spacing:.02em}.brand-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.nav-label{font-size:10px;letter-spacing:.14em;color:#91a09c;font-weight:800;padding:22px 10px 8px}
+.nav{display:grid;gap:4px}.nav a{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;color:#52615e;font-size:13px;font-weight:650}
+.nav a:hover,.nav a.active{background:var(--accent-soft);color:var(--accent-dark);text-decoration:none}
+.nav-num{width:23px;color:#9aa7a3;font-size:11px;font-variant-numeric:tabular-nums}
+.side-note{margin:24px 4px 0;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);font-size:11px;color:var(--muted)}
+.main{margin-left:var(--sidebar);min-height:100vh}.topbar{height:62px;position:sticky;top:0;z-index:10;background:rgba(244,246,246,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(220,229,226,.8);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,58px)}
+.crumb{font-size:12px;color:var(--muted)}.top-actions{display:flex;align-items:center;gap:9px}.btn{border:1px solid var(--line);background:#fff;color:#43534f;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}.btn:hover{border-color:#b8cbc4;background:#fbfdfc}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent-dark)}
+.content{max-width:1150px;margin:0 auto;padding:42px clamp(20px,4vw,58px) 90px}
+.hero{background:linear-gradient(120deg,#fff 0%,#f4faf7 100%);border:1px solid var(--line);border-radius:24px;padding:34px 36px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(39,123,104,.09);border-radius:50%;right:-70px;top:-110px;box-shadow:0 0 0 28px rgba(39,123,104,.025),0 0 0 58px rgba(39,123,104,.02)}
+.eyebrow{color:var(--accent);font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(27px,3vw,39px);line-height:1.3;letter-spacing:-.03em;margin:10px 0 12px}.hero p{margin:0;color:var(--muted);font-size:14px;max-width:650px}.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:750;background:#edf3f1;color:#4f625d}.pill.strong{background:var(--accent-soft);color:var(--accent-dark)}
+.search-wrap{margin:22px 0 26px;position:relative}.search-wrap input{width:100%;height:46px;border:1px solid var(--line);border-radius:13px;background:#fff;padding:0 16px 0 43px;outline:none;color:var(--text);box-shadow:0 4px 14px rgba(25,45,40,.025)}.search-wrap input:focus{border-color:#90b9aa;box-shadow:0 0 0 3px rgba(39,123,104,.09)}.search-icon{position:absolute;left:16px;top:11px;color:#8a9994;font-size:18px}
+.section{margin-top:34px;scroll-margin-top:88px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:15px}.section-kicker{font-size:10px;color:var(--accent);font-weight:850;letter-spacing:.15em}.section h2{margin:3px 0 0;font-size:21px;letter-spacing:-.02em}.section-desc{font-size:12px;color:var(--muted);margin:5px 0 0}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 23px;box-shadow:0 5px 20px rgba(25,45,40,.025)}
+.alert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.alert{padding:17px;border-radius:15px;border:1px solid var(--line);background:#fff;min-height:142px}.alert .icon{font-size:18px;margin-bottom:10px}.alert h3{margin:0 0 5px;font-size:14px}.alert p{margin:0;color:var(--muted);font-size:12px}.alert.red{background:var(--danger-soft);border-color:#f1d7d8}.alert.gold{background:var(--warn-soft);border-color:#f0e1c5}.alert.green{background:var(--accent-soft);border-color:#d5e9e1}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:step}.flow-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;counter-increment:step}.flow-item:before{content:"0" counter(step);display:block;color:var(--accent);font-size:11px;font-weight:900;letter-spacing:.12em;margin-bottom:9px}.flow-item h3{font-size:13px;margin:0 0 6px}.flow-item p{font-size:11px;color:var(--muted);margin:0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:15px;background:#fff}table{border-collapse:collapse;width:100%;min-width:660px;font-size:12px}th,td{text-align:left;padding:14px 15px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;color:#60716c;background:#f7f9f8;font-weight:800}tr:last-child td{border-bottom:0}.level{display:inline-flex;padding:4px 9px;border-radius:8px;font-weight:850;font-size:11px}.level.low{background:#eaf4ef;color:#246a50}.level.mid{background:#fff4df;color:#8a5b17}.level.high{background:#ffeded;color:#a43d43}.small{font-size:11px;color:var(--muted)}
+.callout{padding:15px 17px;border-radius:13px;border-left:3px solid var(--accent);background:#f0f7f4;color:#42554f;font-size:12px;margin-top:13px}.callout.warn{border-left-color:#c18a39;background:#fff8eb;color:#705629}.callout.danger{border-left-color:var(--danger);background:#fff4f4;color:#75464a}
+.rule-list{display:grid;gap:10px}.rule-row{display:flex;gap:13px;align-items:flex-start;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:#fff}.rule-dot{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-dark);display:grid;place-items:center;font-size:12px;font-weight:850}.rule-row h3{font-size:13px;margin:0 0 3px}.rule-row p{font-size:11px;color:var(--muted);margin:0}
+.link-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.link-card{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 16px;border:1px solid var(--line);border-radius:13px;background:#fff}.link-card strong{display:block;font-size:12px}.link-card span{display:block;color:var(--muted);font-size:10px;margin-top:3px}.link-arrow{color:var(--accent);font-size:17px}
+.command{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 15px;border-radius:12px;background:#172421;color:#e9f4ef;margin-top:10px}.command code{font:600 12px ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.command button{flex:none;background:#2c453e;color:#eafff5;border:1px solid #466057;border-radius:8px;padding:7px 10px;font-size:10px;font-weight:750;cursor:pointer}.command button:hover{background:#3b5a50}
+.template{white-space:pre-wrap;background:#f7f9f8;border:1px solid var(--line);border-radius:12px;padding:15px;font-size:11px;color:#53635e;line-height:1.85}.template-actions{display:flex;justify-content:flex-end;margin-top:9px}
+details{border:1px solid var(--line);border-radius:12px;background:#fff;padding:13px 15px}details+details{margin-top:8px}summary{cursor:pointer;font-weight:750;font-size:12px;color:#384944}details p{font-size:11px;color:var(--muted);margin:10px 0 2px}
+.unknown{border:1px dashed #d5b77e;background:#fffaf0;border-radius:15px;padding:19px}.unknown h3{font-size:14px;margin:0 0 7px;color:#77571e}.unknown p{font-size:12px;color:#786b50;margin:0}.footer{margin-top:42px;padding-top:19px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;color:#8a9793;font-size:10px}.no-results{display:none;padding:30px;text-align:center;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:14px;font-size:13px}
+.mobile-brand{display:none}
+@media(max-width:900px){:root{--sidebar:220px}.alert-grid{grid-template-columns:1fr}.alert{min-height:0}.flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.sidebar{display:none}.main{margin-left:0}.topbar{padding:0 16px}.crumb{font-size:11px}.content{padding:22px 15px 60px}.hero{padding:25px 21px}.hero:after{opacity:.5}.hero h1{font-size:28px}.section{margin-top:27px}.section h2{font-size:19px}.card{padding:17px}.link-list{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.top-actions .btn:not(.primary){display:none}.footer{flex-direction:column}.mobile-brand{display:block;font-weight:800;font-size:12px;color:var(--accent-dark)}}
+@media print{body{background:#fff}.sidebar,.topbar,.search-wrap,.top-actions,.btn,.command button,.template-actions{display:none!important}.main{margin:0}.content{max-width:none;padding:0}.hero,.card,.alert,.flow-item,.link-card{box-shadow:none;break-inside:avoid}.section{break-inside:avoid}.hero{border:1px solid #bbb}.section{margin-top:22px}a{color:inherit;text-decoration:none}.footer{margin-top:20px}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">M</div><div><div class="brand-name">ミント鯖 運営ガイド</div><div class="brand-sub">STAFF RESPONSE HANDBOOK</div></div></div>
+    <div class="nav-label">GUIDE MENU</div>
+    <nav class="nav" aria-label="ページ内メニュー">
+      <a href="#principles" class="active"><span class="nav-num">01</span>最優先ルール</a>
+      <a href="#flow"><span class="nav-num">02</span>基本対応フロー</a>
+      <a href="#levels"><span class="nav-num">03</span>違反段階と対応</a>
+      <a href="#warnings"><span class="nav-num">04</span>注意・警告の手順</a>
+      <a href="#sharing"><span class="nav-num">05</span>運営内共有</a>
+      <a href="#ban"><span class="nav-num">06</span>BAN基準</a>
+      <a href="#approval"><span class="nav-num">07</span>BAN前の承認</a>
+      <a href="#data"><span class="nav-num">08</span>データ調整・削除</a>
+      <a href="#emergency"><span class="nav-num">09</span>緊急時の対応</a>
+      <a href="#appeal"><span class="nav-num">10</span>異議申し立て</a>
+      <a href="#prohibited"><span class="nav-num">11</span>独断で行わないこと</a>
+      <a href="#record"><span class="nav-num">12</span>対応記録テンプレート</a>
+      <a href="#links"><span class="nav-num">13</span>関連リンク</a>
+    </nav>
+    <div class="side-note">このページは運営内で対応方針をそろえるための資料です。BANは運営全体の賛同を得たうえで、@jakaが最終判断します。</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div class="crumb"><span class="mobile-brand">MINT SERVER　/　</span>運営資料 / 対応ガイド</div><div class="top-actions"><button class="btn" onclick="window.print()">印刷・PDF保存</button><button class="btn primary" onclick="document.querySelector('#record').scrollIntoView({behavior:'smooth'})">対応を記録する</button></div></header>
+    <div class="content">
+      <section class="hero">
+        <div class="eyebrow">STAFF HANDBOOK</div>
+        <h1>運営対応ガイド</h1>
+        <p>規約違反が発生した際の判断基準、注意・警告、運営内共有、BANの合意・最終判断手順、緊急時の対応をまとめた共通資料です。対応のばらつきや独断による処分を防ぎ、公平で一貫した運営を行うことを目的とします。</p>
+        <div class="hero-meta"><span class="pill strong">運営メンバー共有用</span><span class="pill">対象：Minecraft・Discord</span><span class="pill">BAN：運営全体の賛同＋@jaka最終判断</span></div>
+      </section>
+
+      <div class="search-wrap"><span class="search-icon">⌕</span><input id="siteSearch" type="search" placeholder="このページ内を検索（例：警告、BAN、共有）" aria-label="ページ内検索"></div>
+      <div id="noResults" class="no-results">該当する項目が見つかりませんでした。別の言葉で検索してください。</div>
+
+      <section class="section searchable" id="principles" data-search="最優先 ルール 独断 BAN 警告 共有">
+        <div class="section-head"><div><div class="section-kicker">01 / MUST FOLLOW</div><h2>最優先ルール</h2><p class="section-desc">すべての運営メンバーが必ず守ること。</p></div></div>
+        <div class="alert-grid">
+          <article class="alert red"><div class="icon">⛔</div><h3>勝手にBANしない</h3><p>BANは運営全体の賛同が必須。賛同を確認したうえで、@jakaが最終判断する。緊急時の1日間の暫定BANもこの原則に従う。</p></article>
+          <article class="alert gold"><div class="icon">📣</div><h3>警告・注意は必ず共有</h3><p>注意や警告を行ったら、軽い内容でも共有チャンネルに記録する。口頭で伝えただけで終わらせない。</p></article>
+          <article class="alert green"><div class="icon">🧾</div><h3>事実と記録を残す</h3><p>規約の種別番号、発生日時、理由、証拠、実施した対応を記録する。推測だけで処分しない。</p></article>
+        </div>
+        <div class="callout danger"><strong>BANの必須条件：</strong>通常・緊急を問わず、運営全体の賛同を得ることが必要です。そのうえで、@jakaが最終判断を行います。賛同が得られない場合、または@jakaの最終判断が出ていない場合は、原則としてBANを実行しません。緊急時の1日間の暫定BANについても、運営全体の賛同を確認し、実施後に@jakaが最終判断します。</div>
+      </section>
+
+      <section class="section searchable" id="flow" data-search="基本 対応 フロー 手順 規約 番号 記録 相談">
+        <div class="section-head"><div><div class="section-kicker">02 / RESPONSE FLOW</div><h2>基本対応フロー</h2><p class="section-desc">規約違反を確認したら、原則としてこの順番で対応します。</p></div></div>
+        <div class="flow">
+          <article class="flow-item"><h3>違反内容を確認</h3><p>何が起きたのか、本人・周囲の状況、日時、証拠を確認する。</p></article>
+          <article class="flow-item"><h3>規約の種別番号を確認</h3><p><a href="https://mintcreate-site.pages.dev/rule" target="_blank" rel="noopener">規約ページ</a>を確認し、該当する種別番号を記録する。</p></article>
+          <article class="flow-item"><h3>段階と過去の履歴を確認</h3><p>軽度・中度・重度を判断し、同じ違反の注意・警告回数や過去の共有を確認する。</p></article>
+          <article class="flow-item"><h3>注意・共有・承認</h3><p>必要に応じて本人へ伝え、警告を登録。BANが必要な場合は運営全体の賛同を確認し、@jakaが最終判断する。</p></article>
+        </div>
+        <div class="callout">判断に迷う場合や、規約のどの項目に当たるか分からない場合は、無理に分類せず@jakaへ相談してください。</div>
+      </section>
+
+      <section class="section searchable" id="levels" data-search="軽度 中度 重度 段階 対応 注意 警告 一時停止 データ BAN RMT 荒らし">
+        <div class="section-head"><div><div class="section-kicker">03 / SEVERITY</div><h2>違反段階と対応基準</h2><p class="section-desc">以下を目安に段階を判断します。内容や被害の大きさによっては@jakaへ確認してください。</p></div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th style="width:95px">段階</th><th>該当する例</th><th>基本対応</th></tr></thead>
+          <tbody>
+            <tr><td><span class="level low">軽度</span></td><td>チャットでの言い過ぎ、軽い迷惑行為、ルールを知らずにやってしまった時</td><td><strong>注意・警告</strong><br><span class="small">本人へ内容を説明し、改善を促す。</span></td></tr>
+            <tr><td><span class="level mid">中度</span></td><td>注意しても繰り返す、荒らし、他人への嫌がらせ、禁止されたツールの使用</td><td><strong>BAN（サーバーへの接続停止）</strong><br><span class="small">「一時停止」はBANを指します。BANには運営全体の賛同と@jakaの最終判断が必要です。</span></td></tr>
+            <tr><td><span class="level high">重度</span></td><td>バグの悪用、RMT、攻撃・乗っ取り、悪質な嫌がらせ、犯罪行為</td><td><strong>BAN</strong><br><span class="small">重大な事案は証拠を確保し、運営全体で速やかに確認。賛同を得たうえで@jakaが最終判断する。</span></td></tr>
+          </tbody>
+        </table></div>
+        <div class="callout warn"><strong>重度の事案：</strong>証拠を保全し、すぐに運営全体へ共有してください。運営全体の賛同を得たうえで、@jakaが最終判断します。緊急時も「緊急時の対応」に定めた条件を守ってください。</div>
+      </section>
+
+      <section class="section searchable" id="warnings" data-search="注意 警告 warn コマンド 直接 本人 マイクラ Discord">
+        <div class="section-head"><div><div class="section-kicker">04 / WARNING</div><h2>注意・警告の手順</h2><p class="section-desc">本人に伝えることと、運営内に記録することの両方が必要です。</p></div></div>
+        <div class="rule-list">
+          <div class="rule-row"><div class="rule-dot">1</div><div><h3>本人に直接伝える</h3><p>マイクラ、またはDiscordのマイクラチャットで発言できる状況なら、先に本人へ違反内容と改善してほしい点を伝える。挑発や感情的な言い方は避ける。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">2</div><div><h3>/warn で警告を登録する</h3><p>本人へ伝えた後、理由が分かる形で警告を登録する。理由には規約種別番号や違反内容を含めると、後から確認しやすい。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">3</div><div><h3>共有チャンネルへ報告する</h3><p>警告・注意の内容、日時、規約番号、本人への伝達状況を「共有-警戒人物など」に投稿する。口頭注意だけの場合も共有する。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">4</div><div><h3>過去の履歴と照合する</h3><p>同じ違反が何回あったか、改善が見られたかを共有履歴で確認する。回数が不明なまま次の処分へ進めない。</p></div></div>
+        </div>
+        <div class="command"><code>/warn [プレイヤー名] [理由]</code><button onclick="copyText('/warn [プレイヤー名] [理由]',this)">コピー</button></div>
+        <div class="callout">本人がオフライン、チャット不可などで直接伝えられない場合は、無理に接触せず、伝えられなかった理由を共有に記録してください。</div>
+      </section>
+
+      <section class="section searchable" id="sharing" data-search="共有 報告 警戒人物 チャンネル Discord 警告 注意 記録">
+        <div class="section-head"><div><div class="section-kicker">05 / INTERNAL REPORT</div><h2>運営内共有</h2><p class="section-desc">注意・警告と、BANなどの処分報告は投稿先を分けます。</p></div></div>
+        <div class="link-list">
+          <a class="link-card" href="https://discord.com/channels/1572850808838561812/1573324386612547694" target="_blank" rel="noopener"><div><strong>📁 共有-警戒人物など</strong><span>注意・警告を行った際はこちらへ必ず共有</span></div><span class="link-arrow">↗</span></a>
+          <a class="link-card" href="https://discord.com/channels/1572850808838561812/1573324668763635742" target="_blank" rel="noopener"><div><strong>❌ 報告-あればスクショも</strong><span>BANを実施する際の報告先。証拠画像があれば添付</span></div><span class="link-arrow">↗</span></a>
+        </div>
+        <div class="rule-list" style="margin-top:13px">
+          <div class="rule-row"><div class="rule-dot">必</div><div><h3>共有する内容</h3><p>プレイヤー名、日時、規約の種別番号、違反内容、証拠、本人へ伝えた内容、/warn の登録状況、過去の同種違反回数、対応した運営メンバー。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">注</div><div><h3>共有漏れに注意</h3><p>共有ができていなかった場合、判断の根拠や処分履歴を確認できず、一部BANが解除される可能性があります。対応後すぐに投稿してください。</p></div></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="ban" data-search="BAN バン 2日 3日 5日 回数 再犯 承認 報告 一律">
+        <div class="section-head"><div><div class="section-kicker">06 / SANCTIONS</div><h2>BAN・繰り返し違反への対応</h2><p class="section-desc">回数の基準を確認し、運営全体の賛同を得たうえで@jakaの最終判断を受けてから実施します。</p></div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>違反段階</th><th>繰り返しの基準</th><th>基準に達しても改善しない場合</th></tr></thead>
+          <tbody>
+            <tr><td><span class="level low">軽度</span></td><td>同じ違反を<strong>5回</strong>行い、その都度注意・警告をしても改善しない</td><td><strong>一律2日間のBAN</strong></td></tr>
+            <tr><td><span class="level mid">中度</span></td><td>同じ違反を<strong>3回</strong>行い、注意・警告をしても改善しない</td><td><strong>3～5日間のBAN</strong></td></tr>
+            <tr><td><span class="level high">重度</span></td><td>回数にかかわらず、重大な被害や危険がある場合</td><td><strong>運営全体の賛同を確認し、@jakaが最終判断</strong></td></tr>
+          </tbody>
+        </table></div>
+        <div class="callout danger"><strong>この表だけを根拠に、各運営メンバーがBANを実行してはいけません。</strong><br>基準に達したら、共有履歴・証拠・過去の警告を確認し、BAN案を運営全体へ提示します。運営全体の賛同が得られた場合のみ、@jakaが最終判断します。@jakaの最終判断が承認であった場合に限り、承認内容どおりBANを実施し、「報告-あればスクショも」へ報告します。</div>
+        <div class="rule-list" style="margin-top:13px">
+          <div class="rule-row"><div class="rule-dot">1</div><div><h3>履歴と証拠を再確認</h3><p>同じ違反として数えてよい内容か、警告回数と共有記録がそろっているかを確認。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">2</div><div><h3>運営全体の賛同を確認</h3><p>対象者、違反内容、証拠、希望期間を運営全体へ共有し、全運営メンバーの賛同を確認する。反対・保留・未確認がある場合は、原則としてBAN手続きへ進まない。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">3</div><div><h3>承認後に実施・報告</h3><p>承認された内容どおりに実施し、報告チャンネルへ理由・期間・承認者・証拠を投稿。</p></div></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="approval" data-search="BAN 事前承認 @jaka 承認チャンネル 報告 記録">
+        <div class="section-head"><div><div class="section-kicker">07 / BAN APPROVAL</div><h2>BAN実行前の承認</h2><p class="section-desc">BANには運営全体の賛同が必要です。そのうえで@jakaが最終判断を行います。</p></div></div>
+        <div class="rule-list">
+          <div class="rule-row"><div class="rule-dot">1</div><div><h3>「報告-あればスクショも」で運営全体へ相談</h3><p><a href="https://discord.com/channels/1572850808838561812/1573324668763635742" target="_blank" rel="noopener">BAN報告チャンネル</a>に、対象プレイヤー・規約種別番号・違反内容・証拠・過去の警告回数・希望するBAN期間を投稿し、運営全体に意見と賛同を求める。@jakaも必ず確認できるようにする。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">2</div><div><h3>運営全体の賛同を記録する</h3><p>全運営メンバーの賛同が確認できる返信・リアクション等を残す。反対・保留・未確認がある場合は、賛同が得られたものとして扱わない。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">3</div><div><h3>@jakaが最終判断</h3><p>運営全体の賛同状況と根拠を確認したうえで、@jakaがBANの可否・理由・期間を最終決定する。@jakaが承認しない場合はBANを実行しない。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">4</div><div><h3>最終判断後に実施・報告</h3><p>@jakaの最終判断が承認であることを確認してから、決定された対象・期間・理由どおりにBANを実施する。実施日時・実施者・期間・理由を同じ報告チャンネルへ追記する。</p></div></div>
+        </div>
+        <div class="callout danger"><strong>賛同または最終判断が確認できない場合：</strong>BANは実行しないでください。緊急時も運営全体の賛同が必要です。@jakaの最終判断がすぐに得られない場合の暫定対応は、次の「緊急時の対応」に従ってください。</div>
+      </section>
+
+      <section class="section searchable" id="data" data-search="データ 調整 削除 没収 アイテム 所持金 土地 BANできない @jaka チャット">
+        <div class="section-head"><div><div class="section-kicker">08 / LIMITED DATA ACTIONS</div><h2>データ調整・削除・没収</h2><p class="section-desc">通常の処分方法ではなく、ごく一部の例外的な状況でのみ行う対応です。</p></div></div>
+        <div class="callout warn"><strong>適用できるのは限定的なケースのみ。</strong>たとえば、処分としてBANを行いたいものの、システム上の理由でBANを実行できない場合など、やむを得ない状況に限ります。通常の違反対応として安易に使わないでください。</div>
+        <div class="rule-list" style="margin-top:13px">
+          <div class="rule-row"><div class="rule-dot">1</div><div><h3>対象と理由を限定する</h3><p>必要な範囲だけを対象にし、違反と関係のないアイテム・所持金・土地データなどには触れない。目的に対して過剰な変更をしない。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">2</div><div><h3>本人の承認は不要</h3><p>この例外対応について、対象プレイヤー本人の承認を取る必要はありません。ただし、運営側の判断と記録は必須です。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">3</div><div><h3>実施後、必ず@jakaへチャット報告</h3><p>@jakaへチャットで必ず伝えてください。対象プレイヤー、実施日時、実施したデータ操作、理由、変更した範囲を具体的に報告し、運営内にも記録を残す。</p></div></div>
+        </div>
+        <div class="callout danger">これは自由にデータを変更してよいという意味ではありません。BANできない場合などの限定的な代替措置です。必要最小限にとどめ、実施したことを隠さず必ず@jakaへ報告してください。</div>
+      </section>
+
+      <section class="section searchable" id="emergency" data-search="緊急 運営不在 1日 1日間 暫定 BAN 事後共有">
+        <div class="section-head"><div><div class="section-kicker">09 / EMERGENCY RESPONSE</div><h2>運営が不在の緊急時</h2><p class="section-desc">@jakaにすぐ連絡できない緊急時も、運営全体の賛同を前提に暫定対応を行い、@jakaが最終判断します。</p></div></div>
+        <div class="alert-grid">
+          <article class="alert gold"><div class="icon">⏱️</div><h3>暫定BANは1日間</h3><p>緊急時に限り、運営全体の賛同を確認したうえで、1日間の暫定BANを行えます。</p></article>
+          <article class="alert red"><div class="icon">⚠️</div><h3>最終判断は@jaka</h3><p>暫定BAN後、@jakaが最終判断を行います。運営全体の賛同が得られない場合は実施しません。</p></article>
+          <article class="alert green"><div class="icon">📣</div><h3>実施後すぐに共有</h3><p>BAN後、速やかに報告チャンネルと@jakaへのチャット連絡を行います。</p></article>
+        </div>
+        <div class="rule-list" style="margin-top:13px">
+          <div class="rule-row"><div class="rule-dot">1</div><div><h3>緊急性を確認し、運営全体へ共有</h3><p>被害が継続しているなど緊急性が高いか確認し、状況・証拠・暫定BANが必要な理由を運営全体へ直ちに共有する。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">2</div><div><h3>運営全体の賛同を確認</h3><p>緊急時であっても、運営全体の賛同が必要です。全運営メンバーの賛同を確認できない場合はBANを実施せず、証拠保全と共有を行って@jakaの判断を待つ。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">3</div><div><h3>賛同後、暫定的に1日間BAN</h3><p>運営全体の賛同が確認できた場合に限り、被害防止のため1日間の暫定BANを実施する。独自に期間を延長しない。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">4</div><div><h3>@jakaが最終判断</h3><p>実施後すぐに全運営メンバーへ共有し、@jakaへチャットでも連絡する。運営全体の意見・証拠を確認したうえで@jakaがBAN解除・継続・期間変更などを最終判断し、その結果を記録する。暫定BANを自動的に延長しない。</p></div></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="appeal" data-search="異議申し立て BAN解除 再審査 チケット 公式 Discord">
+        <div class="section-head"><div><div class="section-kicker">10 / APPEAL & REVIEW</div><h2>異議申し立て・BAN解除・再審査</h2><p class="section-desc">処分に納得できないプレイヤーからの申し立ては、公式Discordのチケットで受け付けます。</p></div></div>
+        <div class="flow">
+          <article class="flow-item"><h3>公式Discordでチケット作成</h3><p>プレイヤー本人がミント鯖公式Discordサーバーでチケットを作成する。</p></article>
+          <article class="flow-item"><h3>内容・証拠を確認</h3><p>対象の処分、申し立て理由、追加の説明や証拠を確認する。</p></article>
+          <article class="flow-item"><h3>運営内で共有・再審査</h3><p>担当者だけで解除を約束せず、運営全体で記録と判断根拠を確認する。最終判断は@jakaが行う。</p></article>
+          <article class="flow-item"><h3>判断結果を伝える</h3><p>解除・変更・維持などの結論と、その理由をチケットで本人へ案内する。</p></article>
+        </div>
+        <div class="callout">チケットで申し立てがあった場合、担当者の独断でBAN解除や期間短縮をしないでください。再審査の経緯と最終判断を運営内に記録してください。</div>
+      </section>
+
+      <section class="section searchable" id="prohibited" data-search="独断 禁止 勝手に 行動 BAN データ 削除 没収 個人情報 詰問 約束">
+        <div class="section-head"><div><div class="section-kicker">11 / DO NOT</div><h2>独断で行わないこと</h2><p class="section-desc">「ここからは独自で行動しないこと」を、運営全体の共通ルールとして整理しています。</p></div></div>
+        <div class="rule-list">
+          <div class="rule-row"><div class="rule-dot">×</div><div><h3>独断でBAN・キック・アクセス制限をしない</h3><p>BANは運営全体の賛同を得た場合のみ可能で、最終判断は@jakaが行う。緊急時の1日間の暫定BANも運営全体の賛同が必要で、実施後に@jakaが最終判断する。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">×</div><div><h3>データ操作は例外的な場合だけ</h3><p>BANしたいもののシステム上BANできない場合など、ごく一部のやむを得ないケースに限る。対象者本人の承認は不要だが、実施したら必ず@jakaへチャットで報告し、対象・理由・変更内容を共有する。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">×</div><div><h3>規約にない独自ルールで処分しない</h3><p>その場の感情や個人的な好き嫌いで基準を変えない。規約に判断根拠がない場合は@jakaへ確認する。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">×</div><div><h3>プレイヤーと個人的に揉めたり、脅したりしない</h3><p>冷静で簡潔な案内を行い、口論になりそうなら会話を切り上げて共有・相談する。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">×</div><div><h3>証拠や運営内のやり取りを勝手に外部公開しない</h3><p>スクリーンショット、ログ、個人情報、運営内の相談内容は、対応に必要な範囲でのみ共有する。</p></div></div>
+          <div class="rule-row"><div class="rule-dot">×</div><div><h3>独断で処分の取り消し・変更をしない</h3><p>BAN解除、期間短縮、データ返却なども運営全体で確認し、最終判断は@jakaが行う。解除の相談や再審査の依頼が来た場合も共有する。</p></div></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="record" data-search="記録 テンプレート コピー 報告 プレイヤー 日時 規約 証拠">
+        <div class="section-head"><div><div class="section-kicker">12 / RECORD TEMPLATE</div><h2>対応記録テンプレート</h2><p class="section-desc">共有チャンネルに投稿するときに使えます。分からない項目は空欄のままにせず「未確認」と記載してください。</p></div></div>
+        <div class="template" id="warningTemplate">【注意・警告の共有】
+プレイヤー名：
+発生日時：
+規約の種別番号：
+違反内容：
+対応段階：軽度 / 中度 / 重度
+証拠・スクリーンショット：あり / なし（保存先：）
+本人への説明：実施 / 未実施（理由：）
+/warn 登録：実施 / 未実施（理由：）
+同じ違反の過去回数：
+対応した運営メンバー：
+備考：</div>
+        <div class="template-actions"><button class="btn" onclick="copyText(document.getElementById('warningTemplate').innerText,this)">警告共有テンプレートをコピー</button></div>
+        <div class="template" id="banTemplate" style="margin-top:12px">【BAN・処分の報告】
+プレイヤー名：
+規約の種別番号・違反内容：
+発生日時：
+過去の注意・警告回数：
+処分内容・期間：
+通常BAN / 緊急時の1日間暫定BAN：
+運営全体の賛同：あり / なし（確認した運営メンバー・意見記録：）
+@jakaの最終判断：承認 / 不承認 / 未確認（判断メッセージ・記録：）
+緊急時の場合、その理由：
+実施日時：
+証拠・スクリーンショット：
+@jakaへのチャット報告：実施 / 未実施
+実施した運営メンバー：
+運営内での再確認・判断結果：
+備考：</div>
+        <div class="template-actions"><button class="btn" onclick="copyText(document.getElementById('banTemplate').innerText,this)">処分報告テンプレートをコピー</button></div>
+      </section>
+
+      <section class="section searchable" id="links" data-search="関連 リンク 規約 Discord 共有 報告">
+        <div class="section-head"><div><div class="section-kicker">13 / QUICK LINKS</div><h2>関連リンク</h2><p class="section-desc">対応中にすぐ開けるよう、必要なページをまとめています。</p></div></div>
+        <div class="link-list">
+          <a class="link-card" href="https://mintcreate-site.pages.dev/rule" target="_blank" rel="noopener"><div><strong>サーバー規約</strong><span>違反の種別番号・規約内容を確認</span></div><span class="link-arrow">↗</span></a>
+          <a class="link-card" href="https://discord.com/channels/1572850808838561812/1573324386612547694" target="_blank" rel="noopener"><div><strong>共有-警戒人物など</strong><span>注意・警告・対応履歴の共有</span></div><span class="link-arrow">↗</span></a>
+          <a class="link-card" href="https://discord.com/channels/1572850808838561812/1573324668763635742" target="_blank" rel="noopener"><div><strong>報告-あればスクショも</strong><span>BAN・処分を実施した際の報告</span></div><span class="link-arrow">↗</span></a>
+        </div>
+      </section>
+
+
+
+      <footer class="footer"><span>ミント鯖 運営資料 / 運営メンバー向け</span><span>最終更新：2026年12月6日　・　運用ルールの変更時は最新版を共有してください</span></footer>
+    </div>
+  </main>
+</div>
+<script>
+function copyText(text,button){
+  const original=button.textContent;
+  const done=()=>{button.textContent='コピーしました';setTimeout(()=>button.textContent=original,1400)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));}
+  else{fallbackCopy(text,done)}
+}
+function fallbackCopy(text,done){
+  const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();
+  try{document.execCommand('copy');done()}catch(e){alert('コピーできませんでした。テキストを選択してコピーしてください。')}
+  area.remove();
+}
+const search=document.getElementById('siteSearch');
+const sections=[...document.querySelectorAll('.searchable')];
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLocaleLowerCase();let shown=0;
+  sections.forEach(section=>{const hay=(section.innerText+' '+(section.dataset.search||'')).toLocaleLowerCase();const match=!q||hay.includes(q);section.style.display=match?'':'none';if(match)shown++});
+  document.getElementById('noResults').style.display=shown?'none':'block';
+});
+const navLinks=[...document.querySelectorAll('.nav a')];
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}}),{rootMargin:'-18% 0px -68% 0px'});
+sections.forEach(section=>observer.observe(section));
+</script>
+</body>
+</html>
